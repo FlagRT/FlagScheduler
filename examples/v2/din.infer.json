@@ -1,0 +1,10 @@
+{
+  "id": "din-example-1",
+  "inputs": [
+    {"name": "sequence_length", "shape": [-1], "datatype": "INT64", "data": [3, 1]},
+    {"name": "item_ids", "shape": [-1], "datatype": "INT64", "data": [10, 11, 12, 20]},
+    {"name": "cate_ids", "shape": [-1], "datatype": "INT64", "data": [1, 2, 3, 4]},
+    {"name": "target_item", "shape": [-1], "datatype": "INT64", "data": [30, 31]},
+    {"name": "target_cate", "shape": [-1], "datatype": "INT64", "data": [5, 6]}
+  ]
+}

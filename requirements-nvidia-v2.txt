@@ -1,0 +1,14 @@
+# Reference versions from the RTX A6000 FastAPI V2 environment (Python 3.12).
+# Prefer the packages already installed in the NVIDIA inference image.
+vllm==0.21.0
+torch==2.11.0
+transformers==5.10.2
+fastapi==0.133.0
+starlette==0.52.1
+uvicorn==0.41.0
+prometheus-fastapi-instrumentator==7.1.0
+prometheus-client==0.24.1
+pydantic==2.12.5
+pydantic-core==2.41.5
+grpcio==1.78.1
+protobuf==6.33.5

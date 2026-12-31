@@ -1,0 +1,10 @@
+{
+  "forwards": {
+    "qwen3-vl-embedding": {
+      "upstream": "http://127.0.0.1:8000",
+      "model": "qwen3-vl-embedding",
+      "dimensions": 4096,
+      "timeout_ms": 30000
+    }
+  }
+}

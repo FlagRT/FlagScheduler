@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flagscheduler"
+version = "0.2.0"
+description = "Node-local inference scheduler and framework control CLI"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+legacy = ["numpy>=1.24"]
+test = ["pytest>=8", "numpy>=1.24", "httpx>=0.27,<1"]
+torch = ["torch>=2.0"]
+# OIP V2 HTTP uses the FastAPI and Uvicorn stack available in the inference image.
+api = ["fastapi>=0.115.3,<1", "uvicorn>=0.30.6,<1"]
+relay = ["httpx>=0.27,<1"]
+
+[project.scripts]
+flagscheduler = "flagscheduler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flagscheduler*", "sched_engine*", "dynamic_batching*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs an idle CUDA device (opt-in via FLAGSCHEDULER_GPU_TEST=1)",
+    "npu: needs an idle Ascend NPU device mapped into the container (opt-in via FLAGSCHEDULER_NPU_TEST=1)",
+    "ppu: needs an idle T-Head PPU device mapped into the container (opt-in via FLAGSCHEDULER_PPU_TEST=1)",
+]

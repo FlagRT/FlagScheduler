@@ -1,0 +1,8 @@
+{
+  "id": "emb-example-1",
+  "inputs": [
+    {"name": "text", "shape": [-1], "datatype": "BYTES",
+     "data": ["节点级统一推理调度", "FlagScheduler 多模型推理服务", "third text"]}
+  ],
+  "outputs": [{"name": "embedding"}]
+}

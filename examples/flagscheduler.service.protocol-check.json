@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "max_pending": 64,
+  "result_history": 4096,
+  "event_log": ".tmp/v2-protocol-events.jsonl",
+  "bindings": [
+    {
+      "id": "text-embedding",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "backend": "python:v2_protocol_fixture.ProtocolFixtureBackend",
+      "served": {
+        "name": "text-embedding",
+        "codec": "embedding"
+      },
+      "policy": {
+        "policy_version": "protocol-check-v1",
+        "bucket_upper_bounds": [
+          64,
+          256,
+          1024
+        ],
+        "max_batch_size": 8,
+        "max_total_tokens": 4096,
+        "max_wait_ms": 0.0
+      }
+    },
+    {
+      "id": "din",
+      "model": "DIN",
+      "backend": "torch-predict",
+      "served": {
+        "name": "din",
+        "codec": "din-sequence"
+      },
+      "options": {
+        "zoo": "din",
+        "device": "cpu",
+        "seed": 7,
+        "dims": {
+          "item_vocab": 50000,
+          "cate_vocab": 500,
+          "embed_dim": 16,
+          "dnn": [
+            64,
+            32
+          ]
+        }
+      },
+      "policy": {
+        "policy_version": "protocol-check-v1",
+        "bucket_upper_bounds": [
+          16,
+          64,
+          256
+        ],
+        "max_batch_size": 32,
+        "max_total_tokens": 2048,
+        "max_wait_ms": 0.0,
+        "max_padding_ratio": 0.5
+      }
+    }
+  ]
+}
